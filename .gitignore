@@ -1,0 +1,24 @@
+# Build artifacts
+*.o
+*.d
+producer_consumer
+deadlock_demo
+
+# Results
+results/raw/
+results/figures/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Worktrees
+.worktrees/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
