@@ -5,8 +5,10 @@ producer_consumer
 deadlock_demo
 
 # Results
-results/raw/
-results/figures/
+results/raw/*
+!results/raw/.gitkeep
+results/figures/*
+!results/figures/.gitkeep
 
 # Python
 __pycache__/
