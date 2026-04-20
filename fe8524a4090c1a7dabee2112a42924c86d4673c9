@@ -1,0 +1,12 @@
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.3.0",
+  "base_commit_sha": "fe8524a4090c1a7dabee2112a42924c86d4673c9",
+  "prompts": {},
+  "humans": {
+    "h_dc4571063a4682": {
+      "author": "Felix-Yang887"
+    }
+  }
+}
