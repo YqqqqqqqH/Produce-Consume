@@ -1,6 +1,5 @@
-#ifndef SRC_CORE_BUFFER_H
-#define SRC_CORE_BUFFER_H
-
+#pragma once
+#include <stdint.h>
 #include <stdatomic.h>
 
 typedef struct
@@ -16,5 +15,3 @@ int ring_buffer_init(ring_buffer_t *buf, int capacity);
 int ring_buffer_put(ring_buffer_t *buf, void *item);
 int ring_buffer_get(ring_buffer_t *buf, void **out);
 void ring_buffer_destroy(ring_buffer_t *buf);
-
-#endif
