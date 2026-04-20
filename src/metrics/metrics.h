@@ -16,7 +16,7 @@ typedef struct
 int metrics_init(metrics_t *m, int max_samples);
 void metrics_record(metrics_t *m, uint64_t latency_ns);
 uint64_t metrics_percentile(metrics_t *m, double pct);
-int metrics_export_csv(metrics_t *m, const char *path);
+int metrics_export_csv(metrics_t* m, const char* path, const char* run_id, double duration_s);
 int reporter_export_summary(metrics_t *m, const char *path);
 void metrics_destroy(metrics_t *m);
 

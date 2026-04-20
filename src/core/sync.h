@@ -12,8 +12,8 @@ typedef struct
     void (*destroy)(void *ctx);
 } sync_ops_t;
 
-int sync_semaphore_init_ops(sync_ops_t *ops);
-int sync_condvar_init_ops(sync_ops_t *ops);
-int sync_lockfree_init_ops(sync_ops_t *ops);
+sync_ops_t sync_semaphore_create(void);
+sync_ops_t sync_condvar_create(void);
+sync_ops_t sync_lockfree_create(void);
 
 #endif
