@@ -19,7 +19,7 @@
 #define RUN_SECS 5
 #define NUM_THREADS 1 /* 单生产者单消费者 */
 
-static volatile int running = 1;
+static _Atomic int running = 1;
 static ring_buffer_t buf;
 static sync_ops_t ops;
 
@@ -33,7 +33,7 @@ static void *producer_fn(void *arg)
 {
     thread_ctx_t *ctx = arg;
     uint64_t seq = 0;
-    while (running)
+    while (atomic_load(&running))
     {
         ops.producer_enter(ops.ctx);
         uint64_t *item = malloc(sizeof(uint64_t));
@@ -49,9 +49,9 @@ static void *consumer_fn(void *arg)
 {
     thread_ctx_t *ctx = arg;
     uint64_t expected = 0;
-    while (running || buf.count > 0)
+    while (atomic_load(&running) || atomic_load(&buf.count) > 0)
     {
-        if (buf.count == 0)
+        if (atomic_load(&buf.count) == 0)
         {
             usleep(100);
             continue;
@@ -78,7 +78,7 @@ static void run_test(sync_ops_t (*factory)(void), const char *name)
     ops = factory();
     ops.init(ops.ctx, BUF_SIZE);
     ring_buffer_init(&buf, BUF_SIZE);
-    running = 1;
+    atomic_store(&running, 1);
 
     pthread_t pt, ct;
     thread_ctx_t pctx = {0, 0}, cctx = {0, 1};
@@ -86,7 +86,7 @@ static void run_test(sync_ops_t (*factory)(void), const char *name)
     pthread_create(&ct, NULL, consumer_fn, &cctx);
 
     sleep(RUN_SECS);
-    running = 0;
+    atomic_store(&running, 0);
 
     pthread_join(pt, NULL);
     pthread_join(ct, NULL);
